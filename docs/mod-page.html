@@ -1,0 +1,110 @@
+<div style="max-width: 760px; margin: 0 auto; padding: 16px; background-color: transparent; color: inherit; text-align: center; font-family: inherit; font-size: 16px; line-height: 1.7;">
+<div style="margin: 0 0 24px; padding: 28px 16px; background-color: #000000; color: #ffffff; text-align: center;">
+<h2 style="margin: 0 0 8px; color: #ffffff; font-size: 36px; line-height: 1.2;">How Long Did I Sleep?</h2>
+<p style="margin: 0; color: #e6dfd3; font-size: 16px;">Find out how much time passed while you were away.</p>
+</div>
+<p style="margin: 0 0 16px;">A client and server mod that tells each player, as they join, how much in-game time has passed since their last visit and which part of the season it is. Server owners can change the units, the rules and every word of the message.</p>
+<p style="margin: 0 0 24px;"><strong>Client &amp; server</strong> &nbsp; | &nbsp; <strong>Fully configurable</strong> &nbsp; | &nbsp; <strong>English &amp; French</strong> &nbsp; | &nbsp; <strong>MIT license</strong></p>
+<div style="margin: 24px 0 0; padding: 5px 0 0; border-top: 3px solid #9b8c75; background-color: transparent;">
+<h3 style="margin: 24px 0 12px; font-size: 22px;">How it works</h3>
+<p style="margin: 0 0 12px;">When you enter the world, a message in chat sums up your absence:</p>
+<p style="margin: 0 0 16px;"><em>You slept for about 8 days. It is midwinter.</em></p>
+<p style="margin: 0 0 12px;"><strong>Under 1 day</strong>: less than a day.<br /><strong>Under a month</strong>: whole days, e.g. 8 days.<br /><strong>Under a year</strong>: months, to the nearest half month.<br /><strong>A year or more</strong>: years and months, e.g. 1 year and 4 months.</p>
+<p style="margin: 0 0 12px;">The season is given as <strong>early, mid or late</strong> spring, summer, autumn or winter, never the exact month. It follows the player's position, so the southern hemisphere gets its own seasons.</p>
+<p style="margin: 0 0 24px;">Months and years follow the world's <strong>days per month</strong> setting. On your first visit to a world, only the season is shown.</p>
+</div>
+<div style="margin: 24px 0 0; padding: 5px 0 0; border-top: 3px solid #9b8c75; background-color: transparent;">
+<h3 style="margin: 24px 0 12px; font-size: 22px;">Installation</h3>
+<p style="margin: 0 0 24px;">Place the mod ZIP in the <strong>Mods</strong> folder of the server <strong>and</strong> of every client, then restart. Players have nothing to configure: the server sends them its settings, and each player reads the message in their own language.</p>
+</div>
+<div style="margin: 24px 0 0; padding: 5px 0 0; border-top: 3px solid #9b8c75; background-color: transparent;">
+<h3 style="margin: 24px 0 12px; font-size: 22px;">Configuration</h3>
+<p style="margin: 0 0 16px;">The server creates <code>ModConfig/hldis.json</code> in its data folder on first start. Edit it, then restart the server. You only need to keep the settings you change: any missing one uses its default.</p>
+<h4 style="margin: 24px 0 8px; font-size: 18px;">Units</h4>
+<ul style="max-width: 640px; margin: 0 auto 16px; padding: 0 0 0 24px; text-align: left;">
+<li style="margin: 0 0 8px;"><code>ShowWeeks</code> (default <code>false</code>): use weeks between 7 days and a month, as version 1.0.0 did.</li>
+<li style="margin: 0 0 8px;"><code>ShowHalfMonth</code> (default <code>false</code>): say "half a month" from half a month, then "1 month" from three quarters of a month.</li>
+<li style="margin: 0 0 8px;"><code>ShowMonths</code> (default <code>true</code>): use months from one month. When off, days or weeks continue up to a year.</li>
+<li style="margin: 0 0 8px;"><code>ShowYears</code> (default <code>true</code>): use years from one year. When off, months continue.</li>
+<li style="margin: 0 0 8px;"><code>ShowHalves</code> (default <code>true</code>): "2 and a half months" instead of a whole number.</li>
+<li style="margin: 0 0 8px;"><code>ShowMonthsWithYears</code> (default <code>true</code>): "1 year and 4 months" instead of "1 year".</li>
+</ul>
+<h4 style="margin: 24px 0 8px; font-size: 18px;">Season and display</h4>
+<ul style="max-width: 640px; margin: 0 auto 16px; padding: 0 0 0 24px; text-align: left;">
+<li style="margin: 0 0 8px;"><code>ShowSeasonPart</code> (default <code>true</code>): "early autumn" instead of "autumn".</li>
+<li style="margin: 0 0 8px;"><code>ShowFirstVisitMessage</code> (default <code>true</code>): show the message on a player's first visit.</li>
+<li style="margin: 0 0 8px;"><code>MinimumDaysAway</code> (default <code>0</code>): no message for absences shorter than this many in-game days. <code>1</code> hides "less than a day".</li>
+</ul>
+<h4 style="margin: 24px 0 8px; font-size: 18px;">Your own texts</h4>
+<p style="margin: 0 0 16px;"><code>Texts</code> holds one block per language (<code>en</code>, <code>fr</code>, <code>de</code>...), plus <code>default</code> for every language without its own text. Anything you leave out keeps the mod's translation.</p>
+<ul style="max-width: 640px; margin: 0 auto 16px; padding: 0 0 0 24px; text-align: left;">
+<li style="margin: 0 0 8px;"><code>wakeup</code>: after a day or more. Accepts <code>{elapsed}</code>, <code>{season}</code>, <code>{player}</code>, <code>{days}</code>.</li>
+<li style="margin: 0 0 8px;"><code>wakeup-short</code>: after less than a day. Accepts <code>{season}</code>, <code>{player}</code>, <code>{days}</code>.</li>
+<li style="margin: 0 0 8px;"><code>wakeup-first</code>: on the first visit. Accepts <code>{season}</code>, <code>{player}</code>.</li>
+</ul>
+<p style="margin: 0 0 24px;">Durations and seasons can be renamed too: see the <a href="https://github.com/Tiisma/VS_HLDIS/blob/main/HLDIS/assets/hldis/lang/en.json">full list of texts</a>.</p>
+</div>
+<div style="margin: 24px 0 0; padding: 5px 0 0; border-top: 3px solid #9b8c75; background-color: transparent;">
+<h3 style="margin: 24px 0 12px; font-size: 22px;">Examples</h3>
+<p style="margin: 0 0 16px;">With 9-day months, in early autumn.</p>
+<h4 style="margin: 24px 0 8px; font-size: 18px;">Your own welcome message</h4>
+<pre style="max-width: 640px; margin: 0 auto 16px; padding: 16px; border: 1px solid #9b8c75; background-color: transparent; color: inherit; text-align: left; font-size: 14px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: break-word;"><code>{
+  "ShowHalfMonth": true,
+  "Texts": {
+    "default": {
+      "wakeup": "Welcome back! You've been away for {elapsed}. It is now {season}."
+    }
+  }
+}</code></pre>
+<p style="margin: 0 0 16px;">5 days: <em>Welcome back! You've been away for half a month. It is now early autumn.</em></p>
+<h4 style="margin: 24px 0 8px; font-size: 18px;">Weeks, as in version 1.0.0</h4>
+<pre style="max-width: 640px; margin: 0 auto 16px; padding: 16px; border: 1px solid #9b8c75; background-color: transparent; color: inherit; text-align: left; font-size: 14px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: break-word;"><code>{ "ShowWeeks": true }</code></pre>
+<p style="margin: 0 0 16px;">8 days: <em>You slept for about 1 week. It is early autumn.</em></p>
+<h4 style="margin: 24px 0 8px; font-size: 18px;">Short and simple</h4>
+<pre style="max-width: 640px; margin: 0 auto 16px; padding: 16px; border: 1px solid #9b8c75; background-color: transparent; color: inherit; text-align: left; font-size: 14px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: break-word;"><code>{
+  "ShowHalves": false,
+  "ShowMonthsWithYears": false,
+  "ShowSeasonPart": false
+}</code></pre>
+<p style="margin: 0 0 16px;">23 days: <em>You slept for about 3 months. It is autumn.</em></p>
+<h4 style="margin: 24px 0 8px; font-size: 18px;">Days only</h4>
+<pre style="max-width: 640px; margin: 0 auto 16px; padding: 16px; border: 1px solid #9b8c75; background-color: transparent; color: inherit; text-align: left; font-size: 14px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: break-word;"><code>{
+  "ShowMonths": false,
+  "ShowYears": false
+}</code></pre>
+<p style="margin: 0 0 16px;">140 days: <em>You slept for about 140 days. It is early autumn.</em></p>
+<h4 style="margin: 24px 0 8px; font-size: 18px;">Roleplay server</h4>
+<pre style="max-width: 640px; margin: 0 auto 16px; padding: 16px; border: 1px solid #9b8c75; background-color: transparent; color: inherit; text-align: left; font-size: 14px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: break-word;"><code>{
+  "ShowFirstVisitMessage": false,
+  "MinimumDaysAway": 1,
+  "Texts": {
+    "en": {
+      "wakeup": "{player} wakes after {elapsed}. It is {season}.",
+      "elapsed-month-half": "a moon and a half",
+      "season-early-fall": "harvest time"
+    }
+  }
+}</code></pre>
+<p style="margin: 0 0 24px;">13 days: <em>Anna wakes after a moon and a half. It is harvest time.</em></p>
+</div>
+<div style="margin: 24px 0 0; padding: 5px 0 0; border-top: 3px solid #9b8c75; background-color: transparent;">
+<h3 style="margin: 24px 0 12px; font-size: 22px;">Server time while empty</h3>
+<p style="margin: 0 0 12px;">By default, Vintage Story stops the calendar while nobody is online. Time then only passes during your absence while other players are connected. To let time run on an empty server, set this in the server's <code>serverconfig.json</code>:</p>
+<pre style="max-width: 640px; margin: 0 auto 16px; padding: 16px; border: 1px solid #9b8c75; background-color: transparent; color: inherit; text-align: left; font-size: 14px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: break-word;"><code>"PassTimeWhenEmpty": true</code></pre>
+<p style="margin: 0 0 24px;">Stop the server before editing the file, then restart to apply the change.</p>
+</div>
+<div style="margin: 24px 0 0; padding: 5px 0 0; border-top: 3px solid #9b8c75; background-color: transparent;">
+<h3 style="margin: 24px 0 12px; font-size: 22px;">Compatibility &amp; limitations</h3>
+<p style="margin: 0 0 12px;">Requires <strong>Vintage Story 1.22.8</strong> or later. On 1.22.7, use version 1.0.0. The server side is covered by automated tests with <a href="https://github.com/Pixnop/Atlas">Atlas</a> on 1.22.8 and on the 1.23.0-pre.5 pre-release.</p>
+<p style="margin: 0 0 12px;">In singleplayer, time does not pass while the game is closed, so the message will almost always say <em>less than a day</em>.</p>
+<p style="margin: 0 0 24px;">The last-seen date is stored in the world save. If the server crashes, the absence is counted from the last world save.</p>
+</div>
+<div style="margin: 24px 0 0; padding: 5px 0 0; border-top: 3px solid #9b8c75; background-color: transparent;">
+<h3 style="margin: 24px 0 12px; font-size: 22px;">AI Disclaimer</h3>
+<p style="margin: 0 0 24px;">This mod and its documentation were developed with AI assistance.</p>
+</div>
+<div style="margin: 24px 0 0; padding: 24px 0 0; border-top: 3px solid #9b8c75; background-color: transparent;">
+<p style="margin: 0 0 8px;"><a href="https://github.com/Tiisma/VS_HLDIS">Source code on GitHub</a> &nbsp; | &nbsp; <a href="https://github.com/Tiisma/VS_HLDIS/blob/main/LICENSE">MIT license</a></p>
+<p style="margin: 0; font-size: 14px;">Free to use, modify and redistribute, including commercially. Keep the copyright notice and license text.</p>
+</div>
+</div>

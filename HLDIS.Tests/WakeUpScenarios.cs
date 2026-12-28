@@ -1,8 +1,10 @@
 using System.Collections.Generic;
+using System.IO;
 using System.Threading.Tasks;
 using Atlas.Api;
 using Atlas.XUnit;
 using Vintagestory.API.Common;
+using Vintagestory.API.Config;
 using Xunit;
 
 namespace HLDIS.Tests
@@ -54,6 +56,44 @@ namespace HLDIS.Tests
 
             Assert.True(packet.HasPreviousVisit);
             Assert.InRange(packet.ElapsedDays, 0, 1);
+        }
+
+        [AtlasScenario]
+        public async Task Packet_Should_CarryDefaultSettings()
+        {
+            ITestPlayer player = await World.JoinPlayer("Reader");
+            DisplaySettings settings = (await Scenario.SingleWakeUp(World, player)).Settings;
+
+            Assert.NotNull(settings);
+            Assert.False(settings.ShowWeeks);
+            Assert.True(settings.ShowMonths);
+            Assert.True(File.Exists(Path.Combine(GamePaths.ModConfig, HldisConfig.FileName)));
+        }
+
+        [AtlasScenario]
+        public async Task Rejoin_Should_SendNothing_When_AbsenceIsShorterThanMinimum()
+        {
+            HldisConfig config = World.Api.ModLoader.GetModSystem<HldisModSystem>().Config;
+            ITestPlayer player = await World.JoinPlayer("Commuter");
+            await Scenario.SingleWakeUp(World, player);
+            await Scenario.Kick(World, player);
+
+            config.MinimumDaysAway = 5;
+            try
+            {
+                ITestPlayer back = await World.JoinPlayer("Commuter");
+                await World.Ticks(40);
+                Assert.Empty(back.Client.Packets<WakeUpPacket>(HldisModSystem.ChannelName));
+                await Scenario.Kick(World, back);
+
+                World.Api.World.Calendar.Add(6 * 24);
+                back = await World.JoinPlayer("Commuter");
+                await Scenario.SingleWakeUp(World, back);
+            }
+            finally
+            {
+                config.MinimumDaysAway = 0;
+            }
         }
     }
 
