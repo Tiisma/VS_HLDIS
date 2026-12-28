@@ -9,6 +9,7 @@
   "elapsed-week-half": "a week and a half",
   "elapsed-weeks": "{0} weeks",
   "elapsed-weeks-half": "{0} and a half weeks",
+  "elapsed-half-month": "half a month",
   "elapsed-month": "1 month",
   "elapsed-month-half": "a month and a half",
   "elapsed-months": "{0} months",
@@ -16,6 +17,11 @@
   "elapsed-year": "1 year",
   "elapsed-years": "{0} years",
   "elapsed-and": "{0} and {1}",
+
+  "season-spring": "spring",
+  "season-summer": "summer",
+  "season-fall": "autumn",
+  "season-winter": "winter",
 
   "season-early-spring": "early spring",
   "season-mid-spring": "mid-spring",

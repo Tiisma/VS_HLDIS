@@ -1,14 +1,14 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <!-- VintagestoryAPI.dll 1.22.7 targets .NETCoreApp v10.0. -->
+    <!-- VintagestoryAPI.dll 1.22.8 targets .NETCoreApp v10.0. -->
     <TargetFramework>net10.0</TargetFramework>
     <AssemblyName>HLDIS</AssemblyName>
     <RootNamespace>HLDIS</RootNamespace>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <GenerateDependencyFile>false</GenerateDependencyFile>
     <DebugType>portable</DebugType>
@@ -37,7 +37,7 @@
 
   <Target Name="CheckVintageStoryPath" BeforeTargets="ResolveAssemblyReferences">
     <Error Condition="!Exists('$(VintageStoryPath)\VintagestoryAPI.dll')"
-           Text="VintagestoryAPI.dll not found in '$(VintageStoryPath)'. Pass -p:VintageStoryPath=&lt;Vintage Story 1.22.7 folder&gt; or set VINTAGE_STORY." />
+           Text="VintagestoryAPI.dll not found in '$(VintageStoryPath)'. Pass -p:VintageStoryPath=&lt;Vintage Story 1.22.8 folder&gt; or set VINTAGE_STORY." />
   </Target>
 
   <!-- Installable archive: modinfo.json, modicon.png, HLDIS.dll, HLDIS.pdb and assets/. A missing file fails the Copy step. -->

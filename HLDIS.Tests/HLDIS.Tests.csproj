@@ -14,13 +14,19 @@
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
     <PackageReference Include="xunit" Version="2.9.3" />
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
-    <PackageReference Include="Pixnop.Atlas.XUnit" Version="0.16.1" />
+    <PackageReference Include="Pixnop.Atlas.XUnit" Version="0.17.0-rc.2" />
   </ItemGroup>
 
   <ItemGroup>
     <!-- Needed to compile game types used in scenarios; copied next to the test assembly as Atlas expects. -->
     <Reference Include="VintagestoryAPI">
       <HintPath>$(VintageStoryPath)\VintagestoryAPI.dll</HintPath>
+    </Reference>
+    <Reference Include="protobuf-net">
+      <HintPath>$(VintageStoryPath)\Lib\protobuf-net.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(VintageStoryPath)\Lib\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <!-- AtlasMod stages the built mod (folder with modinfo.json and assets/) into the embedded server. -->
     <ProjectReference Include="..\HLDIS\HLDIS.csproj">

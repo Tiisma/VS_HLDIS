@@ -24,6 +24,49 @@ namespace HLDIS
         /// <summary>IGameCalendar.DaysPerMonth of the world, used to express long absences in months and years.</summary>
         [ProtoMember(4)]
         public int DaysPerMonth;
+
+        /// <summary>The server's display settings.</summary>
+        [ProtoMember(5)]
+        public DisplaySettings Settings;
+    }
+
+    /// <summary>
+    /// Display part of <see cref="HldisConfig"/>. No field initializers: protobuf does not send false, so a default of true would win.
+    /// </summary>
+    [ProtoContract]
+    public class DisplaySettings
+    {
+        [ProtoMember(1)]
+        public bool ShowWeeks;
+
+        [ProtoMember(2)]
+        public bool ShowHalfMonth;
+
+        [ProtoMember(3)]
+        public bool ShowMonths;
+
+        [ProtoMember(4)]
+        public bool ShowYears;
+
+        [ProtoMember(5)]
+        public bool ShowHalves;
+
+        [ProtoMember(6)]
+        public bool ShowMonthsWithYears;
+
+        [ProtoMember(7)]
+        public bool ShowSeasonPart;
+
+        /// <summary>Texts set by the server, keyed by <see cref="TextKey"/>. Null when there are none.</summary>
+        [ProtoMember(8)]
+        public Dictionary<string, string> Texts;
+
+        public static string TextKey(string language, string key) => language.ToLowerInvariant() + "/" + key;
+
+        public string FindText(string language, string key)
+        {
+            return Texts != null && Texts.TryGetValue(TextKey(language, key), out string text) ? text : null;
+        }
     }
 
     /// <summary>

@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
@@ -16,10 +18,14 @@ namespace HLDIS
         public const string ChannelName = "hldis";
         public const string SaveKey = "hldis-lastseen";
 
+        /// <summary>Server side only; read from ModConfig when the server starts.</summary>
+        public HldisConfig Config;
+
         ICoreServerAPI sapi;
+        DisplaySettings displaySettings;
         IServerNetworkChannel serverChannel;
         LastSeenData lastSeen = new LastSeenData();
-        // Players who received their message this session; only their dates get updated.
+        // Players who entered the game this session; only their dates get updated.
         readonly HashSet<string> activePlayers = new HashSet<string>();
 
         ICoreClientAPI capi;
@@ -27,6 +33,13 @@ namespace HLDIS
         public override void StartServerSide(ICoreServerAPI api)
         {
             sapi = api;
+            Config = HldisConfig.Load(api);
+            displaySettings = Config.ToDisplaySettings();
+            foreach (string key in Config.UnknownTextKeys(WakeUpMessage.TextKeys.ToHashSet()))
+            {
+                api.Logger.Warning("[hldis] ModConfig/{0}: unknown text \"{1}\" is ignored.", HldisConfig.FileName, key);
+            }
+
             serverChannel = api.Network.RegisterChannel(ChannelName).RegisterMessageType<WakeUpPacket>();
 
             api.Event.SaveGameLoaded += OnSaveGameLoaded;
@@ -65,18 +78,22 @@ namespace HLDIS
             double now = calendar.TotalDays;
             bool hasPrevious = lastSeen.TotalDaysByPlayer.TryGetValue(player.PlayerUID, out double previous);
 
+            activePlayers.Add(player.PlayerUID);
+            lastSeen.TotalDaysByPlayer[player.PlayerUID] = now;
+
+            double elapsedDays = hasPrevious ? Math.Max(0, now - previous) : 0;
+            if (hasPrevious ? elapsedDays < Config.MinimumDaysAway : !Config.ShowFirstVisitMessage) return;
+
             BlockPos pos = player.Entity?.Pos.AsBlockPos ?? sapi.World.DefaultSpawnPosition.AsBlockPos;
 
             serverChannel.SendPacket(new WakeUpPacket
             {
                 HasPreviousVisit = hasPrevious,
-                ElapsedDays = hasPrevious ? System.Math.Max(0, now - previous) : 0,
+                ElapsedDays = elapsedDays,
                 SeasonRel = calendar.GetSeasonRel(pos),
-                DaysPerMonth = calendar.DaysPerMonth
+                DaysPerMonth = calendar.DaysPerMonth,
+                Settings = displaySettings
             }, player);
-
-            activePlayers.Add(player.PlayerUID);
-            lastSeen.TotalDaysByPlayer[player.PlayerUID] = now;
         }
 
         void OnPlayerDisconnect(IServerPlayer player)
@@ -88,23 +105,8 @@ namespace HLDIS
 
         void OnWakeUp(WakeUpPacket packet)
         {
-            string season = Lang.Get(SeasonPhase.LangKey(packet.SeasonRel));
-            string message;
-
-            if (!packet.HasPreviousVisit)
-            {
-                message = Lang.Get("hldis:wakeup-first", season);
-            }
-            else if (ElapsedTime.IsLessThanADay(packet.ElapsedDays))
-            {
-                message = Lang.Get("hldis:wakeup-short", season);
-            }
-            else
-            {
-                message = Lang.Get("hldis:wakeup", ElapsedTime.Format(packet.ElapsedDays, packet.DaysPerMonth), season);
-            }
-
-            capi.ShowChatMessage(message);
+            WakeUpMessage message = new WakeUpMessage(packet, Lang.CurrentLocale, key => Lang.GetUnformatted("hldis:" + key));
+            capi.ShowChatMessage(message.Compose(capi.World.Player?.PlayerName ?? ""));
         }
     }
 }
